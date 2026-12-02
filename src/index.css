@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --duezy-accent: #3B82F6;
+    --duezy-accent-deep: #1D4ED8;
+    --duezy-bg: #03060D;
+    --duezy-surface: rgba(11, 18, 32, 0.72);
+    --duezy-text: #F8FAFC;
+    --duezy-muted: #94A3B8;
+  }
+
+  .dark {
+    --duezy-bg: #03060D;
+    --duezy-surface: rgba(11, 18, 32, 0.72);
+    --duezy-text: #F8FAFC;
+    --duezy-muted: #94A3B8;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #03060D;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+}
+
+/* Glass widget surface matching Duezy visual reference */
+.duezy-glass {
+  background: linear-gradient(155deg, rgba(13, 21, 38, 0.78) 0%, rgba(7, 12, 24, 0.86) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.14);
+  box-shadow:
+    0 12px 36px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(147, 197, 253, 0.08);
+  transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.duezy-glass:hover {
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.75),
+    0 0 28px -8px rgba(59, 130, 246, 0.22),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.14);
+}
+
+.duezy-dock {
+  background: linear-gradient(180deg, rgba(11, 18, 34, 0.84) 0%, rgba(6, 10, 20, 0.92) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.78),
+    0 0 36px -6px rgba(37, 99, 235, 0.22),
+    inset 0 1px 0 rgba(191, 219, 254, 0.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.42);
+}
+
+/* Editorial heading utility */
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Continuous GPU-friendly animations */
+@keyframes waveDriftA {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, -1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes waveDriftB {
+  0% {
+    transform: translate3d(-4%, 0%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(0.99);
+  }
+  100% {
+    transform: translate3d(-4%, 0%, 0) scale(1.02);
+  }
+}
+
+@keyframes waveDriftC {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1);
+  }
+}
+
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(2%, -2%, 0) scale(1.08);
+  }
+}
+
+@keyframes floatWidgetA {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes floatWidgetB {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes floatWidgetC {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+@keyframes ringSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ringBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.035) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+.animate-wave-a {
+  animation: waveDriftA 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-b {
+  animation: waveDriftB 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-c {
+  animation: waveDriftC 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-a {
+  animation: floatWidgetA 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-b {
+  animation: floatWidgetB 9s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+.animate-float-c {
+  animation: floatWidgetC 8.2s ease-in-out 2.6s infinite;
+  will-change: transform;
+}
+
+.animate-ring-slow {
+  animation: ringSpinSlow 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-reverse {
+  animation: ringSpinReverse 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-breathe {
+  animation: ringBreathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ambientDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(14%, 10%, 0) scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ambientDriftB {
+  0%, 100% {
+    transform: translate3d(4%, -3%, 0) scale(1.04);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-14%, 11%, 0) scale(0.94);
+    opacity: 0.92;
+  }
+}
+
+@keyframes ambientDriftC {
+  0%, 100% {
+    transform: translate3d(-3%, 4%, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(12%, -10%, 0) scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+.animate-ambient-drift-a {
+  animation: ambientDriftA 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ambient-drift-b {
+  animation: ambientDriftB 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ambient-drift-c {
+  animation: ambientDriftC 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-a,
+  .animate-wave-b,
+  .animate-wave-c,
+  .animate-ambient-pulse,
+  .animate-ambient-drift-a,
+  .animate-ambient-drift-b,
+  .animate-ambient-drift-c,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-ring-slow,
+  .animate-ring-reverse,
+  .animate-ring-breathe {
+    animation: none !important;
+  }
+}

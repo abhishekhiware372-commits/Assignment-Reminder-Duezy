@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment variables (never commit real keys)
+.env
+.env.local
+.env.*.local
+
+# OS / editor artifacts
+.DS_Store
