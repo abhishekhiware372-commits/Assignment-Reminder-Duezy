@@ -65,6 +65,7 @@ export function BrandLogo({
           src={duezyLogoNew}
           alt="Duezy"
           draggable={false}
+          decoding="async"
           className={`${FULL_SIZES[size]} h-auto aspect-square object-contain rounded-xl select-none`}
         />
       </div>
@@ -79,6 +80,7 @@ export function BrandLogo({
         src={duezyEmblemNew}
         alt={variant === 'emblem' ? 'Duezy' : ''}
         draggable={false}
+        decoding="async"
         className="w-full h-full object-contain scale-[1.06] select-none"
       />
     </span>

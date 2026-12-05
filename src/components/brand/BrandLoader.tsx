@@ -27,6 +27,7 @@ export function BrandLoader({
               : { scale: [0.985, 1, 0.985], opacity: [0.94, 1, 0.94] }
           }
           transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="will-change-transform"
         >
           <BrandLogo variant="full" size="sm" />
         </motion.div>
@@ -44,7 +45,7 @@ export function BrandLoader({
               initial={{ x: '-100%' }}
               animate={{ x: '220%' }}
               transition={{ duration: 1.35, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
-              className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[var(--duezy-accent-strong)] to-transparent"
+              className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[var(--duezy-accent-strong)] to-transparent will-change-transform"
             />
           )}
         </div>

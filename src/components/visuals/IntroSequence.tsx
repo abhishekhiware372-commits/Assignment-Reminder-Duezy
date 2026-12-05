@@ -94,11 +94,13 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
     // Size canvas to viewport
     let W = canvas.width  = window.innerWidth
     let H = canvas.height = window.innerHeight
+    let isMobile = W < 640
     const resize = () => {
       W = canvas.width  = window.innerWidth
       H = canvas.height = window.innerHeight
+      isMobile = W < 640
     }
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
 
     const ctx = canvas.getContext('2d')!
     const start = performance.now()
@@ -111,7 +113,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
     const T_IMPACT = T_FALL + T_DUR  // 900ms
 
     const draw = (now: number) => {
-      if (window.innerWidth < 640 && now - lastDrawAt < 1000 / 30) {
+      if (isMobile && now - lastDrawAt < 1000 / 30) {
         rafRef.current = requestAnimationFrame(draw)
         return
       }
@@ -135,7 +137,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
 
         // Sine-wave surface line
         ctx.beginPath()
-        const sampleStep = window.innerWidth < 640 ? 4 : 2
+        const sampleStep = isMobile ? 4 : 2
         for (let x = 0; x <= W; x += sampleStep) {
           const y = sy
             + Math.sin(x * 0.015 + wt) * 2.0
@@ -349,11 +351,12 @@ function FormingRing({ settling }: { settling: boolean }) {
       p.style.opacity = '0'
     })
 
+    const isMobile = window.innerWidth < 640
     const start = performance.now()
     let lastFrameAt = 0
 
     const tick = (now: number) => {
-      if (window.innerWidth < 640 && now - lastFrameAt < 1000 / 30) {
+      if (isMobile && now - lastFrameAt < 1000 / 30) {
         rafRef.current = requestAnimationFrame(tick)
         return
       }
@@ -509,7 +512,6 @@ interface IntroSequenceProps {
 
 export function IntroSequence({ onComplete, onRevealDashboard }: IntroSequenceProps) {
   const prefersReduced = useReducedMotion()
-  const useMobileAnimation = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
   const [phase, setPhase] = useState<Phase>('atmosphere')
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
 
@@ -519,10 +521,11 @@ export function IntroSequence({ onComplete, onRevealDashboard }: IntroSequencePr
   useEffect(() => { onCompleteRef.current = onComplete }, [onComplete])
   useEffect(() => { onRevealDashboardRef.current = onRevealDashboard }, [onRevealDashboard])
 
-  // Preload official logo asset so Phase 2 paints without decode flicker
+  // Preload and decode official logo asset so Phase 2 paints without decode flicker
   useEffect(() => {
     const img = new Image()
     img.src = duezyLogoNew
+    img.decode?.().catch(() => {})
   }, [])
 
   // Cleanup all pending timers on unmount (React Strict Mode safe)
@@ -598,7 +601,7 @@ export function IntroSequence({ onComplete, onRevealDashboard }: IntroSequencePr
       {/* ── Ambient blue radial glow ─────────────────────────────────── */}
       {/* Gathers during logo reveal and blooms outward when dissolving */}
       <motion.div
-        className="absolute w-[540px] h-[540px] rounded-full blur-[120px] pointer-events-none z-10"
+        className="absolute w-[540px] h-[540px] rounded-full blur-[120px] pointer-events-none z-10 will-change-transform"
         style={{
           background: 'radial-gradient(circle, rgba(56,189,248,0.28) 0%, rgba(99,102,241,0.16) 40%, rgba(37,99,235,0.18) 60%, transparent 74%)',
         }}
@@ -615,17 +618,15 @@ export function IntroSequence({ onComplete, onRevealDashboard }: IntroSequencePr
       {/* ── SVG Ring container ───────────────────────────────────────── */}
       {/* Converges smoothly inward toward center when transitioning to logo */}
       <motion.div
-        className="relative z-20 flex items-center justify-center"
+        className="relative z-20 flex items-center justify-center will-change-transform"
         style={{ width: 320, height: 320 }}
         animate={{
           opacity: isLogoPhase || isDissolving ? 0 : isRingVisible ? 1 : 0,
           scale:   isDissolving ? 0.4 : isLogoPhase ? 0.38 : isRingVisible ? 1 : 0.88,
-          ...(!useMobileAnimation ? { filter: isLogoPhase || isDissolving ? 'blur(14px)' : 'blur(0px)' } : {}),
         }}
         transition={{
           opacity: { duration: isLogoPhase ? 0.68 : 0.65, ease: [0.32, 0, 0.2, 1] },
           scale:   { duration: isLogoPhase ? 0.72 : 0.65, ease: [0.32, 0, 0.2, 1] },
-          ...(!useMobileAnimation ? { filter: { duration: isLogoPhase ? 0.65 : 0.3, ease: 'easeIn' } } : {}),
         }}
       >
         {/* Inner aura behind ring strands */}
@@ -647,11 +648,11 @@ export function IntroSequence({ onComplete, onRevealDashboard }: IntroSequencePr
         {phase === 'text' && (
           <motion.div
             key="intro-text"
-            initial={{ opacity: 0, y: 14, ...(!useMobileAnimation ? { filter: 'blur(10px)' } : {}) }}
-            animate={{ opacity: 1, y: 0, ...(!useMobileAnimation ? { filter: 'blur(0px)' } : {}) }}
-            exit={{ opacity: 0, y: -8, ...(!useMobileAnimation ? { filter: 'blur(10px)' } : {}) }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute z-30 flex flex-col items-center gap-2 text-center pointer-events-none px-6"
+            className="absolute z-30 flex flex-col items-center gap-2 text-center pointer-events-none px-6 will-change-transform"
           >
             <p
               className="text-[1.25rem] sm:text-[1.4rem] font-medium tracking-tight text-white leading-snug"
