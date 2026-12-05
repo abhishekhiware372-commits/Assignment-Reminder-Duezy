@@ -2,45 +2,37 @@ export function AmbientWaveBackground() {
   return (
     <div
       id="duezy-ambient-bg"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#03060D]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--duezy-bg)] transition-colors duration-300"
       aria-hidden="true"
     >
-      {/* Slowly drifting blurred gradient light fields (electric blue, cyan, violet) */}
+      {/* Slowly drifting blurred gradient light fields (subtle lavender in light mode, midnight-navy in dark mode) */}
       <div
-        className="animate-ambient-drift-a absolute -top-[16%] -left-[12%] w-[58vw] h-[58vw] min-w-[380px] min-h-[380px] rounded-full blur-[110px]"
+        className="animate-ambient-drift-a absolute -top-[16%] -left-[12%] w-[58vw] h-[58vw] min-w-[380px] min-h-[380px] rounded-full blur-[110px] opacity-35 dark:opacity-75 transition-opacity duration-300"
         style={{
           background:
-            'radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(29, 78, 216, 0.14) 45%, rgba(3, 6, 13, 0) 72%)',
+            'radial-gradient(circle, var(--duezy-accent-soft) 0%, rgba(24, 34, 49, 0.14) 45%, rgba(0, 0, 0, 0) 72%)',
         }}
       />
       <div
-        className="animate-ambient-drift-b absolute top-[12%] -right-[14%] w-[54vw] h-[54vw] min-w-[360px] min-h-[360px] rounded-full blur-[120px]"
+        className="animate-ambient-drift-b absolute top-[12%] -right-[14%] w-[54vw] h-[54vw] min-w-[360px] min-h-[360px] rounded-full blur-[120px] opacity-30 dark:opacity-65"
         style={{
           background:
-            'radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.10) 48%, rgba(3, 6, 13, 0) 74%)',
+            'radial-gradient(circle, var(--duezy-accent-soft) 0%, rgba(32, 44, 59, 0.12) 48%, rgba(0, 0, 0, 0) 74%)',
         }}
       />
       <div
-        className="animate-ambient-drift-c absolute -bottom-[20%] left-[10%] w-[64vw] h-[48vw] min-w-[400px] min-h-[320px] rounded-full blur-[120px]"
+        className="animate-ambient-drift-static absolute -bottom-[20%] left-[10%] w-[64vw] h-[48vw] min-w-[400px] min-h-[320px] rounded-full blur-[120px] opacity-25 dark:opacity-60"
         style={{
           background:
-            'radial-gradient(circle, rgba(124, 58, 237, 0.20) 0%, rgba(37, 99, 235, 0.18) 42%, rgba(3, 6, 13, 0) 74%)',
-        }}
-      />
-      <div
-        className="animate-ambient-drift-a absolute top-[34%] left-[24%] w-[46vw] h-[42vw] min-w-[320px] min-h-[300px] rounded-full blur-[130px]"
-        style={{
-          animationDelay: '-8s',
-          background:
-            'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(56, 189, 248, 0.11) 44%, rgba(3, 6, 13, 0) 75%)',
+            'radial-gradient(circle, var(--duezy-accent-soft) 0%, rgba(17, 25, 37, 0.16) 42%, rgba(0, 0, 0, 0) 74%)',
         }}
       />
 
-      {/* Layer 1: Deep translucent silk wave fill + primary luminous crest */}
+      {/* Subtle dark-mode midnight silk wave */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
-        className="animate-wave-a absolute inset-0 w-[116%] h-[116%] -left-[8%] -top-[4%] opacity-80"
+        className="animate-wave-a hidden dark:block absolute inset-0 w-[116%] h-[116%] -left-[8%] -top-[4%] opacity-25"
         fill="none"
       >
         <defs>
@@ -79,11 +71,11 @@ export function AmbientWaveBackground() {
         />
       </svg>
 
-      {/* Layer 2: Mid-depth counter-drifting wave ribbon */}
+      {/* Layer 2: Mid-depth counter-drifting wave ribbon (dark mode only) */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
-        className="animate-wave-b absolute inset-0 w-[118%] h-[118%] -left-[9%] -bottom-[6%] opacity-65"
+        className="animate-wave-b hidden dark:block absolute inset-0 w-[118%] h-[118%] -left-[9%] -bottom-[6%] opacity-65"
         fill="none"
       >
         <defs>
@@ -112,11 +104,11 @@ export function AmbientWaveBackground() {
         />
       </svg>
 
-      {/* Layer 3: Subtle high-altitude icy-blue whisper wave */}
+      {/* Layer 3: Subtle high-altitude icy-blue whisper wave (dark mode only) */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
-        className="animate-wave-c absolute inset-0 w-[114%] h-[114%] -left-[7%] -top-[2%] opacity-45"
+        className="animate-wave-c hidden dark:block absolute inset-0 w-[114%] h-[114%] -left-[7%] -top-[2%] opacity-45"
         fill="none"
       >
         <path

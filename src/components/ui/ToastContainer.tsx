@@ -21,7 +21,7 @@ export function ToastContainer() {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-            className="pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl duezy-glass text-white shadow-2xl"
+            className="pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl duezy-glass text-[var(--duezy-heading)] shadow-2xl"
           >
             <BubbleIcon
               icon={<Check className="w-3.5 h-3.5" />}

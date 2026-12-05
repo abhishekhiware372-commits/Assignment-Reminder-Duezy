@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, Loader2, Mail, LockKeyhole, UserRound } from 'lucide-react'
 import { motion } from 'framer-motion'
 import AuthPage from './AuthPage'
+import { BrandLoader } from '../../components/brand/BrandLoader'
 import { useAuth } from '../../context/AuthContext'
 
 export default function SignUp() {
@@ -20,11 +21,7 @@ export default function SignUp() {
   const [success, setSuccess] = useState('')
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen bg-[#070B16] flex items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-400" />
-      </div>
-    )
+    return <BrandLoader message="Checking session..." />
   }
 
   if (user) return <Navigate to="/" replace />
@@ -77,7 +74,7 @@ export default function SignUp() {
           Already have an account?{' '}
           <Link
             to="/signin"
-            className="font-semibold text-blue-400 transition hover:text-blue-300"
+            className="font-semibold text-[var(--duezy-accent-strong)] transition hover:opacity-80"
           >
             Sign in
           </Link>
@@ -86,12 +83,12 @@ export default function SignUp() {
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="signup-name" className="mb-2 block text-sm text-slate-300">
+          <label htmlFor="signup-name" className="mb-2 block text-sm font-medium text-[var(--duezy-heading)]">
             Full name
           </label>
 
           <div className="relative">
-            <UserRound className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <UserRound className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--duezy-muted)]" />
             <input
               id="signup-name"
               type="text"
@@ -101,18 +98,18 @@ export default function SignUp() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="w-full rounded-xl border border-white/10 bg-[#0B1221]/80 py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/10"
+              className="w-full rounded-xl border border-[var(--duezy-border)] bg-[var(--duezy-surface-soft)] py-3.5 pl-11 pr-4 text-sm text-[var(--duezy-text)] outline-none transition placeholder:text-[var(--duezy-muted)]/70 focus:border-[var(--duezy-accent-strong)] focus:ring-2 focus:ring-[var(--duezy-accent-soft)]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="signup-email" className="mb-2 block text-sm text-slate-300">
+          <label htmlFor="signup-email" className="mb-2 block text-sm font-medium text-[var(--duezy-heading)]">
             Email address
           </label>
 
           <div className="relative">
-            <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--duezy-muted)]" />
             <input
               id="signup-email"
               type="email"
@@ -121,18 +118,18 @@ export default function SignUp() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-white/10 bg-[#0B1221]/80 py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/10"
+              className="w-full rounded-xl border border-[var(--duezy-border)] bg-[var(--duezy-surface-soft)] py-3.5 pl-11 pr-4 text-sm text-[var(--duezy-text)] outline-none transition placeholder:text-[var(--duezy-muted)]/70 focus:border-[var(--duezy-accent-strong)] focus:ring-2 focus:ring-[var(--duezy-accent-soft)]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="signup-password" className="mb-2 block text-sm text-slate-300">
+          <label htmlFor="signup-password" className="mb-2 block text-sm font-medium text-[var(--duezy-heading)]">
             Password
           </label>
 
           <div className="relative">
-            <LockKeyhole className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <LockKeyhole className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--duezy-muted)]" />
             <input
               id="signup-password"
               type={showPassword ? 'text' : 'password'}
@@ -142,14 +139,14 @@ export default function SignUp() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 characters"
-              className="w-full rounded-xl border border-white/10 bg-[#0B1221]/80 py-3.5 pl-11 pr-12 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/10"
+              className="w-full rounded-xl border border-[var(--duezy-border)] bg-[var(--duezy-surface-soft)] py-3.5 pl-11 pr-12 text-sm text-[var(--duezy-text)] outline-none transition placeholder:text-[var(--duezy-muted)]/70 focus:border-[var(--duezy-accent-strong)] focus:ring-2 focus:ring-[var(--duezy-accent-soft)]"
             />
 
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-white"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--duezy-muted)] transition hover:text-[var(--duezy-heading)]"
             >
               {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
@@ -157,12 +154,12 @@ export default function SignUp() {
         </div>
 
         <div>
-          <label htmlFor="signup-confirm" className="mb-2 block text-sm text-slate-300">
+          <label htmlFor="signup-confirm" className="mb-2 block text-sm font-medium text-[var(--duezy-heading)]">
             Confirm password
           </label>
 
           <div className="relative">
-            <LockKeyhole className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <LockKeyhole className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--duezy-muted)]" />
             <input
               id="signup-confirm"
               type="password"
@@ -171,19 +168,19 @@ export default function SignUp() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter your password"
-              className="w-full rounded-xl border border-white/10 bg-[#0B1221]/80 py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500/70 focus:ring-2 focus:ring-blue-500/10"
+              className="w-full rounded-xl border border-[var(--duezy-border)] bg-[var(--duezy-surface-soft)] py-3.5 pl-11 pr-4 text-sm text-[var(--duezy-text)] outline-none transition placeholder:text-[var(--duezy-muted)]/70 focus:border-[var(--duezy-accent-strong)] focus:ring-2 focus:ring-[var(--duezy-accent-soft)]"
             />
           </div>
         </div>
 
         {error && (
-          <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
+          <p role="alert" className="rounded-lg border border-rose-400/40 bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-200">
             {error}
           </p>
         )}
 
         {success && (
-          <p role="status" className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-200">
+          <p role="status" className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-200">
             {success}
           </p>
         )}
@@ -193,7 +190,7 @@ export default function SignUp() {
           whileTap={{ scale: 0.98 }}
           disabled={submitting}
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:from-blue-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--duezy-heading)] py-3.5 text-sm font-semibold text-[var(--duezy-bg)] shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>
@@ -205,7 +202,7 @@ export default function SignUp() {
           )}
         </motion.button>
 
-        <p className="text-center text-xs leading-5 text-slate-500">
+        <p className="text-center text-xs leading-5 text-[var(--duezy-muted)]">
           By creating an account, you agree to use Duezy responsibly and keep your login details secure.
         </p>
       </form>

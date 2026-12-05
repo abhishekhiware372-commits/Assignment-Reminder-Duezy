@@ -21,6 +21,7 @@ type FilterTab = 'all' | 'today' | 'upcoming' | 'overdue' | 'completed'
 export default function TasksPage() {
   const {
     assignments,
+    assignmentLoadError,
     subjects,
     deleteAssignment,
     toggleAssignmentComplete,
@@ -185,7 +186,7 @@ export default function TasksPage() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium shadow-[0_0_24px_rgba(37,99,235,0.45)] transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full duezy-btn-primary text-sm font-medium active:scale-95"
             >
               <Plus className="w-4 h-4" />
               Add Assignment
@@ -209,15 +210,15 @@ export default function TasksPage() {
                 onClick={() => setTab(t.id)}
                 className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   active
-                    ? 'text-white'
-                    : 'text-slate-300 bg-[#0B1220]/70 border border-blue-500/15 hover:border-blue-400/30 hover:text-white'
+                    ? 'text-[var(--duezy-btn-selected-text)] font-semibold'
+                    : 'duezy-btn-secondary'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="assignments-tab-pill"
                     transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.5)]"
+                    className="absolute inset-0 rounded-full duezy-btn-selected border"
                   />
                 )}
                 <span className="relative z-10">
@@ -237,7 +238,11 @@ export default function TasksPage() {
         >
         {filtered.length === 0 ? (
           <div className="py-14 text-center">
-            <p className="text-sm text-slate-400">No assignments match this view.</p>
+            {assignmentLoadError ? (
+              <p className="text-sm text-rose-200 break-words">Could not load assignments: {assignmentLoadError}</p>
+            ) : (
+              <p className="text-sm text-slate-400">No assignments match this view.</p>
+            )}
           </div>
         ) : (
           <div className="divide-y divide-blue-500/10">

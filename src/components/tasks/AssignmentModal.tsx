@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { useDuezy } from '../../context/DuezyContext'
 import { Assignment, AssignmentStatus, Priority, Subtask } from '../../types/duezy'
@@ -34,6 +34,8 @@ export function AssignmentModal({
   const [subtasks, setSubtasks] = useState<Subtask[]>([])
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('')
   const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const submissionInProgress = useRef(false)
 
   useEffect(() => {
     if (!open) return
@@ -75,6 +77,7 @@ export function AssignmentModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (submissionInProgress.current) return
     if (!title.trim()) {
       setError('Please enter an assignment title.')
       return
@@ -93,38 +96,65 @@ export function AssignmentModal({
       .map((t) => t.trim())
       .filter(Boolean)
 
-    if (editingAssignment) {
-      await updateAssignment(editingAssignment.id, {
-        title: title.trim(),
-        description: description.trim(),
-        subjectId,
-        deadlineDate,
-        deadlineTime,
-        priority,
-        status,
-        tags,
-        subtasks,
-        notes: notes.trim(),
-        completedAt: status === 'completed' ? editingAssignment.completedAt ?? new Date().toISOString().slice(0, 10) : undefined,
-      })
-      pushToast({ title: 'Assignment updated', description: title.trim(), tone: 'lavender' })
-    } else {
-      await createAssignment({
-        title: title.trim(),
-        description: description.trim(),
-        subjectId,
-        deadlineDate,
-        deadlineTime,
-        priority,
-        status,
-        tags,
-        subtasks,
-        notes: notes.trim(),
-        archived: false,
-        completedAt: status === 'completed' ? new Date().toISOString().slice(0, 10) : undefined,
-      })
+    submissionInProgress.current = true
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      if (editingAssignment) {
+        await updateAssignment(editingAssignment.id, {
+          title: title.trim(),
+          description: description.trim(),
+          subjectId,
+          deadlineDate,
+          deadlineTime,
+          priority,
+          status,
+          tags,
+          subtasks,
+          notes: notes.trim(),
+          completedAt: status === 'completed' ? editingAssignment.completedAt ?? new Date().toISOString().slice(0, 10) : undefined,
+        })
+        pushToast({ title: 'Assignment updated', description: title.trim(), tone: 'lavender' })
+      } else {
+        await createAssignment({
+          title: title.trim(),
+          description: description.trim(),
+          subjectId,
+          deadlineDate,
+          deadlineTime,
+          priority,
+          status,
+          tags,
+          subtasks,
+          notes: notes.trim(),
+          archived: false,
+          completedAt: status === 'completed' ? new Date().toISOString().slice(0, 10) : undefined,
+        })
+      }
+      onClose()
+    } catch (submissionError) {
+      console.error('[Duezy] Assignment save failed:', submissionError)
+
+      const actualMessage =
+        submissionError instanceof Error
+          ? submissionError.message
+          : typeof submissionError === 'object' &&
+              submissionError !== null &&
+              'message' in submissionError &&
+              typeof submissionError.message === 'string'
+            ? submissionError.message
+            : null
+
+      setError(
+        import.meta.env.DEV && actualMessage
+          ? actualMessage
+          : 'Unable to save the assignment. Please try again.',
+      )
+    } finally {
+      submissionInProgress.current = false
+      setIsSubmitting(false)
     }
-    onClose()
   }
 
   const inputClass =
@@ -133,7 +163,9 @@ export function AssignmentModal({
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        if (!isSubmitting) onClose()
+      }}
       title={editingAssignment ? 'Edit Assignment' : 'New Assignment'}
       subtitle={
         editingAssignment
@@ -349,19 +381,27 @@ export function AssignmentModal({
           />
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+        <div className="flex items-center justify-end gap-3 pt-2 border-t border-[var(--duezy-border)]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-duezy-espresso dark:text-duezy-cream/75 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            disabled={isSubmitting}
+            className="px-4 py-2.5 rounded-xl text-sm font-medium duezy-btn-secondary"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-duezy-black text-duezy-cream dark:bg-duezy-cream dark:text-duezy-black hover:opacity-90 transition-opacity shadow-sm"
+            disabled={isSubmitting}
+            className="px-5 py-2.5 rounded-xl text-sm font-semibold duezy-btn-primary"
           >
-            {editingAssignment ? 'Save Changes' : 'Create Assignment'}
+            {isSubmitting
+              ? editingAssignment
+                ? 'Saving...'
+                : 'Creating...'
+              : editingAssignment
+                ? 'Save Changes'
+                : 'Create Assignment'}
           </button>
         </div>
       </form>

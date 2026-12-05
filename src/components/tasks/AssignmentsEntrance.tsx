@@ -165,6 +165,7 @@ function StylizedBook({
   book: BookSpec
   dispersing: boolean
 }) {
+  const useMobileAnimation = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
   return (
     <motion.div
       className={`absolute bottom-0 left-1/2 -translate-x-1/2 ${book.widthClass} select-none pointer-events-none`}
@@ -189,7 +190,7 @@ function StylizedBook({
               rotateZ: book.disperseRotZ,
               rotateX: 8,
               opacity: 0,
-              filter: 'blur(4px)',
+              ...(!useMobileAnimation ? { filter: 'blur(4px)' } : {}),
             }
           : {
               x: [book.startX, book.landX, book.landX, book.landX],
@@ -197,7 +198,6 @@ function StylizedBook({
               rotateZ: [book.startRotZ, book.landRotZ * 1.4, book.landRotZ * 0.9, book.landRotZ],
               rotateX: [16, 4, 5, 5],
               opacity: [0, 1, 1, 1],
-              filter: 'blur(0px)',
             }
       }
       transition={
@@ -283,8 +283,11 @@ function StylizedBook({
  */
 export function AssignmentsEntrance({ onComplete }: AssignmentsEntranceProps) {
   const [stage, setStage] = useState<'pile' | 'dispersing' | 'done'>('pile')
+  const [dismissed, setDismissed] = useState(false)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const onCompleteRef = useRef(onComplete)
+  const dismissedRef = useRef(false)
+  const completionCalledRef = useRef(false)
   useEffect(() => { onCompleteRef.current = onComplete }, [onComplete])
 
   useEffect(() => {
@@ -304,9 +307,10 @@ export function AssignmentsEntrance({ onComplete }: AssignmentsEntranceProps) {
   }, [])
 
   const handleSkip = () => {
+    if (dismissedRef.current) return
+    dismissedRef.current = true
     if (timerRef.current !== null) clearTimeout(timerRef.current)
-    setStage('done')
-    onCompleteRef.current()
+    setDismissed(true)
   }
 
   const dispersing = stage === 'dispersing' || stage === 'done'
@@ -316,16 +320,30 @@ export function AssignmentsEntrance({ onComplete }: AssignmentsEntranceProps) {
       {stage !== 'done' && (
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: dispersing ? 0 : 1 }}
+          animate={dismissed ? { opacity: 0, scale: 0.96 } : { opacity: dispersing ? 0 : 1 }}
           exit={{ opacity: 0 }}
           transition={{
-            duration: dispersing ? 0.54 : 0.24,
-            delay: dispersing ? 0.34 : 0,
+            duration: dismissed ? 0.28 : dispersing ? 0.54 : 0.24,
+            delay: dismissed || !dispersing ? 0 : 0.34,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className={`fixed inset-0 z-50 overflow-hidden select-none ${
-            dispersing ? 'pointer-events-none' : 'pointer-events-auto'
-          }`}
+          onAnimationComplete={() => {
+            if (dismissed && !completionCalledRef.current) {
+              completionCalledRef.current = true
+              onCompleteRef.current()
+            }
+          }}
+          onPointerDown={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            handleSkip()
+          }}
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            handleSkip()
+          }}
+          className="duezy-entrance-backdrop fixed inset-0 z-50 overflow-hidden select-none pointer-events-auto"
           style={{
             background:
               'radial-gradient(circle at 50% 66%, rgba(8, 18, 42, 0.42) 0%, rgba(3, 6, 13, 0.28) 58%, rgba(3, 6, 13, 0.14) 100%)',

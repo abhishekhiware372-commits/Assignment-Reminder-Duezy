@@ -12,6 +12,7 @@ import { useDuezy } from '../context/DuezyContext'
 import { Assignment } from '../types/duezy'
 import { AssignmentModal } from '../components/tasks/AssignmentModal'
 import { CalendarEntrance } from '../components/calendar/CalendarEntrance'
+import { ExamsPanel } from '../components/calendar/ExamsPanel'
 import {
   formatReadableDate,
   formatShortDate,
@@ -51,6 +52,7 @@ export default function CalendarPage() {
   const [selectedDate, setSelectedDate] = useState<string>(todayISO)
   const [view, setView] = useState<CalendarView>('month')
   const [modalOpen, setModalOpen] = useState(false)
+  const [examsOpen, setExamsOpen] = useState(false)
 
   const { assignments, toggleAssignmentComplete } = useDuezy()
   const prefersReduced = useReducedMotion()
@@ -154,31 +156,38 @@ export default function CalendarPage() {
         </div>
 
         {/* View Switcher */}
-        <div className="inline-flex items-center p-1 rounded-full duezy-glass self-start sm:self-auto">
-          {(['month', 'week', 'day'] as CalendarView[]).map((v) => {
-            const active = view === v
-            return (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setView(v)}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium capitalize transition-colors ${
-                  active ? 'text-white' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="cal-view-pill"
-                    transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-blue-600 shadow-[0_0_16px_rgba(37,99,235,0.5)]"
-                  />
-                )}
-                <span className="relative z-10">{v}</span>
-              </button>
-            )
-          })}
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex items-center p-1 rounded-full duezy-glass">
+            {(['month', 'week', 'day'] as CalendarView[]).map((v) => {
+              const active = view === v
+              return (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setView(v)}
+                  className={`relative px-4 py-1.5 rounded-full text-xs font-medium capitalize transition-colors ${
+                    active ? 'text-[var(--duezy-btn-selected-text)] font-semibold' : 'text-[var(--duezy-muted)] hover:text-[var(--duezy-heading)]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="cal-view-pill"
+                      transition={prefersReduced ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
+                      className="absolute inset-0 rounded-full duezy-btn-selected border border-[var(--duezy-border)] shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{v}</span>
+                </button>
+              )
+            })}
+          </div>
+          <button type="button" aria-expanded={examsOpen} onClick={() => setExamsOpen((open) => !open)} className={`rounded-full px-3.5 py-2 text-xs font-medium transition ${examsOpen ? 'duezy-btn-selected border border-[var(--duezy-border)]' : 'duezy-btn-secondary'}`}>
+            {examsOpen ? 'Hide Exams' : 'Manage Exams'}
+          </button>
         </div>
       </div>
+
+      {examsOpen && <ExamsPanel />}
 
       {/* 3-Column Calendar Layout matching reference */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -209,7 +218,7 @@ export default function CalendarPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/30 text-xs font-medium text-sky-300 transition-colors"
+            className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl duezy-btn-secondary text-xs font-medium"
           >
             <Plus className="w-3.5 h-3.5" />
             Add on Date

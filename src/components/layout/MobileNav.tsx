@@ -11,14 +11,14 @@ import {
   X,
 } from 'lucide-react'
 import { useDuezy } from '../../context/DuezyContext'
+import { BrandLogo } from '../brand/BrandLogo'
 import { BubbleButton } from '../bubble/BubbleButton'
-import { BubbleIcon } from '../bubble/BubbleIcon'
 import { BubbleNavigationItem } from '../bubble/BubbleNavigationItem'
 import { NAV_ITEMS } from './Sidebar'
 
 export function MobileNav() {
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const { openQuickAdd, unreadNotificationCount, preferences, profile } = useDuezy()
+  const { openQuickAdd, unreadNotificationCount, profile } = useDuezy()
 
   const dockItems = [
     { to: '/', label: 'Home', icon: <LayoutDashboard className="w-4 h-4" /> },
@@ -30,7 +30,7 @@ export function MobileNav() {
   return (
     <>
       {/* Top Mobile Bar */}
-      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-duezy-cream/90 dark:bg-duezy-charcoal/90 backdrop-blur-md border-b border-black/[0.07] dark:border-white/[0.08]">
+      <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[var(--duezy-surface-soft)]/95 backdrop-blur-md border-b border-[var(--duezy-border)]">
         <div className="flex items-center gap-2.5">
           <BubbleButton
             icon={<Menu className="w-4 h-4" />}
@@ -39,15 +39,8 @@ export function MobileNav() {
             ariaLabel="Open navigation menu"
             onClick={() => setDrawerOpen(true)}
           />
-          <Link to="/" className="flex items-center gap-2">
-            <BubbleIcon
-              icon={<span className="font-editorial text-sm font-bold">D</span>}
-              tone={preferences.accentTone}
-              size="xs"
-            />
-            <span className="font-editorial text-lg font-semibold text-duezy-black dark:text-duezy-cream">
-              Duezy
-            </span>
+          <Link to="/" className="flex items-center">
+            <BrandLogo variant="horizontal" size="sm" />
           </Link>
         </div>
 
@@ -76,22 +69,15 @@ export function MobileNav() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              className="relative z-10 w-72 max-w-[85vw] h-full bg-duezy-cream-soft dark:bg-duezy-charcoal border-r border-black/10 dark:border-white/10 flex flex-col p-4"
+              className="relative z-10 w-72 max-w-[85vw] h-full bg-[var(--duezy-surface)] border-r border-[var(--duezy-border)] flex flex-col p-4"
             >
-              <div className="flex items-center justify-between pb-4 mb-2 border-b border-black/[0.06] dark:border-white/[0.08]">
-                <div className="flex items-center gap-2.5">
-                  <BubbleIcon
-                    icon={<span className="font-editorial text-base font-bold">D</span>}
-                    tone={preferences.accentTone}
-                    size="sm"
-                  />
-                  <div>
-                    <div className="font-editorial text-lg font-semibold text-duezy-black dark:text-duezy-cream">
-                      Duezy
-                    </div>
-                    <div className="text-[11px] opacity-60">{profile.displayName}</div>
-                  </div>
-                </div>
+              <div className="flex items-center justify-between pb-4 mb-2 border-b border-[var(--duezy-border)]">
+                <BrandLogo
+                  variant="horizontal"
+                  size="sm"
+                  showSubtitle
+                  subtitle={profile.displayName}
+                />
                 <BubbleButton
                   icon={<X className="w-4 h-4" />}
                   tone="cream"

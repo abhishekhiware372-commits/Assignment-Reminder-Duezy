@@ -3,64 +3,178 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --duezy-accent: #3B82F6;
-    --duezy-accent-deep: #1D4ED8;
-    --duezy-bg: #03060D;
-    --duezy-surface: rgba(11, 18, 32, 0.72);
-    --duezy-text: #F8FAFC;
-    --duezy-muted: #94A3B8;
+  :root,
+  [data-duezy-theme='panda'] {
+    --duezy-bg: #F5F2EC;
+    --duezy-surface: #FFFFFF;
+    --duezy-surface-soft: #FAF8F4;
+    --duezy-surface-elevated: #FFFFFF;
+    --duezy-heading: #242424;
+    --duezy-text: #242424;
+    --duezy-muted: #6E6C66;
+    --duezy-border: #DAD8D3;
+    --duezy-accent: #B8A8D9;
+    --duezy-accent-strong: #8773B4;
+    --duezy-accent-deep: #6E5A9B;
+    --duezy-accent-soft: rgba(184, 168, 217, 0.24);
+    --duezy-dock-bg: rgba(255, 255, 255, 0.88);
+    --duezy-shadow: rgba(36, 36, 36, 0.08);
+    color-scheme: light;
   }
 
-  .dark {
-    --duezy-bg: #03060D;
-    --duezy-surface: rgba(11, 18, 32, 0.72);
-    --duezy-text: #F8FAFC;
-    --duezy-muted: #94A3B8;
+  [data-duezy-theme='sage'] {
+    --duezy-bg: #F4F5EF;
+    --duezy-surface: #FFFFFF;
+    --duezy-surface-soft: #F9FAF6;
+    --duezy-surface-elevated: #FFFFFF;
+    --duezy-heading: #222823;
+    --duezy-text: #222823;
+    --duezy-muted: #626C63;
+    --duezy-border: #D5DBD1;
+    --duezy-accent: #9DB89A;
+    --duezy-accent-strong: #5E7E5B;
+    --duezy-accent-deep: #4A6847;
+    --duezy-accent-soft: rgba(157, 184, 154, 0.25);
+    --duezy-dock-bg: rgba(255, 255, 255, 0.88);
+    --duezy-shadow: rgba(34, 40, 35, 0.08);
+    color-scheme: light;
+  }
+
+  [data-duezy-theme='lavender'] {
+    --duezy-bg: #F6F4FA;
+    --duezy-surface: #FFFFFF;
+    --duezy-surface-soft: #FAF8FD;
+    --duezy-surface-elevated: #FFFFFF;
+    --duezy-heading: #252030;
+    --duezy-text: #252030;
+    --duezy-muted: #6B637A;
+    --duezy-border: #DDD7E8;
+    --duezy-accent: #B8A8D9;
+    --duezy-accent-strong: #745CA8;
+    --duezy-accent-deep: #5B458C;
+    --duezy-accent-soft: rgba(184, 168, 217, 0.28);
+    --duezy-dock-bg: rgba(255, 255, 255, 0.88);
+    --duezy-shadow: rgba(37, 32, 48, 0.08);
+    color-scheme: light;
+  }
+
+  .dark,
+  .dark[data-duezy-theme='panda'],
+  .dark[data-duezy-theme='sage'],
+  .dark[data-duezy-theme='lavender'] {
+    --duezy-bg: #07090D;
+    --duezy-sidebar: #0B1018;
+    --duezy-surface: #111925;
+    --duezy-surface-soft: #0B1018;
+    --duezy-surface-elevated: #182231;
+    --duezy-hover: #202C3B;
+    --duezy-border: #263242;
+    --duezy-heading: #F2F4F7;
+    --duezy-text: #F2F4F7;
+    --duezy-secondary: #9AA6B5;
+    --duezy-muted: #748194;
+    --duezy-accent: #DCE3EB;
+    --duezy-accent-strong: #DCE3EB;
+    --duezy-accent-deep: #C5D0DD;
+    --duezy-accent-soft: #263548;
+    --duezy-btn-bg: #DCE3EB;
+    --duezy-btn-text: #101722;
+    --duezy-btn-hover: #C5D0DD;
+    --duezy-dock-bg: rgba(24, 34, 49, 0.92);
+    --duezy-shadow: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
   }
 
   html {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #03060D;
-    color: #F8FAFC;
+    background-color: var(--duezy-bg);
+    color: var(--duezy-text);
     overflow-x: hidden;
+    transition: background-color 280ms ease, color 280ms ease;
   }
 }
 
-/* Glass widget surface matching Duezy visual reference */
+/* Balanced card & glass surface synced to Panda / Sage / Lavender themes */
 .duezy-glass {
-  background: linear-gradient(155deg, rgba(13, 21, 38, 0.78) 0%, rgba(7, 12, 24, 0.86) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(59, 130, 246, 0.14);
+  background: var(--duezy-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--duezy-border);
   box-shadow:
-    0 12px 36px -10px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(147, 197, 253, 0.08);
-  transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+    0 10px 28px -12px var(--duezy-shadow),
+    0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease, color 280ms ease;
 }
 
-.duezy-glass:hover {
-  border-color: rgba(56, 189, 248, 0.28);
-  box-shadow:
-    0 18px 44px -10px rgba(0, 0, 0, 0.75),
-    0 0 28px -8px rgba(59, 130, 246, 0.22),
-    inset 0 1px 0 0 rgba(186, 230, 253, 0.14);
+@media (hover: hover) and (pointer: fine) {
+  .duezy-glass:hover {
+    border-color: var(--duezy-accent);
+    box-shadow:
+      0 16px 36px -12px var(--duezy-shadow),
+      0 0 0 1px var(--duezy-accent-soft);
+  }
 }
 
 .duezy-dock {
-  background: linear-gradient(180deg, rgba(11, 18, 34, 0.84) 0%, rgba(6, 10, 20, 0.92) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  background: var(--duezy-dock-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--duezy-border);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.78),
-    0 0 36px -6px rgba(37, 99, 235, 0.22),
-    inset 0 1px 0 rgba(191, 219, 254, 0.12);
+    0 18px 42px -12px var(--duezy-shadow),
+    0 0 0 1px var(--duezy-accent-soft);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* The mobile dock floats over the viewport. Reserve enough scroll room for
+   the final dashboard cards to clear it, including iPhone home-indicator area. */
+@media (max-width: 639px) {
+  .duezy-app-main {
+    padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Give the dashboard its own scroll viewport ending above the fixed dock.
+     This prevents cards from passing underneath the dock while scrolling. */
+  .duezy-dashboard-shell {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .duezy-dashboard-main {
+    min-height: 0;
+    flex: 1 1 0%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Keep desktop pointer affordances off touch screens, where hover can stick. */
+.duezy-dashboard-calendar {
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .duezy-dashboard-calendar {
+    cursor: pointer;
+  }
+
+  .duezy-dashboard-calendar-day:not(.bg-blue-500):hover {
+    background-color: rgba(59, 130, 246, 0.15);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .duezy-dashboard-kpi-icon {
+    transform: none !important;
+  }
 }
 
 /* Custom subtle scrollbars */
@@ -91,37 +205,37 @@
 /* Continuous GPU-friendly animations */
 @keyframes waveDriftA {
   0% {
-    transform: translate3d(0%, 0%, 0) scale(1);
+    transform: translate3d(0%, 0%, 0);
   }
   50% {
-    transform: translate3d(-6%, -1.5%, 0) scale(1.03);
+    transform: translate3d(-1.2%, -0.6%, 0);
   }
   100% {
-    transform: translate3d(0%, 0%, 0) scale(1);
+    transform: translate3d(0%, 0%, 0);
   }
 }
 
 @keyframes waveDriftB {
   0% {
-    transform: translate3d(-4%, 0%, 0) scale(1.02);
+    transform: translate3d(0%, 0%, 0);
   }
   50% {
-    transform: translate3d(3%, 2%, 0) scale(0.99);
+    transform: translate3d(1.2%, 0.7%, 0);
   }
   100% {
-    transform: translate3d(-4%, 0%, 0) scale(1.02);
+    transform: translate3d(0%, 0%, 0);
   }
 }
 
 @keyframes waveDriftC {
   0% {
-    transform: translate3d(2%, 1%, 0) scale(1);
+    transform: translate3d(0%, 0%, 0);
   }
   50% {
-    transform: translate3d(-3%, -2%, 0) scale(1.04);
+    transform: translate3d(-0.9%, -0.6%, 0);
   }
   100% {
-    transform: translate3d(2%, 1%, 0) scale(1);
+    transform: translate3d(0%, 0%, 0);
   }
 }
 
@@ -193,104 +307,196 @@
 }
 
 .animate-wave-a {
-  animation: waveDriftA 22s ease-in-out infinite;
-  will-change: transform;
+  animation: waveDriftA 42s ease-in-out infinite;
 }
 
 .animate-wave-b {
-  animation: waveDriftB 30s ease-in-out infinite;
-  will-change: transform;
+  animation: waveDriftB 54s ease-in-out infinite;
 }
 
 .animate-wave-c {
-  animation: waveDriftC 38s ease-in-out infinite;
-  will-change: transform;
+  animation: waveDriftC 68s ease-in-out infinite;
 }
 
 .animate-ambient-pulse {
   animation: ambientPulse 14s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-float-a {
   animation: floatWidgetA 7.5s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-float-b {
   animation: floatWidgetB 9s ease-in-out 1.4s infinite;
-  will-change: transform;
 }
 
 .animate-float-c {
   animation: floatWidgetC 8.2s ease-in-out 2.6s infinite;
-  will-change: transform;
 }
 
 .animate-ring-slow {
   animation: ringSpinSlow 24s linear infinite;
-  will-change: transform;
 }
 
 .animate-ring-reverse {
   animation: ringSpinReverse 18s linear infinite;
-  will-change: transform;
 }
 
 .animate-ring-breathe {
   animation: ringBreathe 7s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 @keyframes ambientDriftA {
   0%, 100% {
-    transform: translate3d(-4%, -2%, 0) scale(1);
-    opacity: 0.72;
+    transform: translate3d(-1.5%, -1%, 0);
   }
   50% {
-    transform: translate3d(14%, 10%, 0) scale(1.1);
-    opacity: 0.95;
+    transform: translate3d(2.5%, 1.5%, 0);
   }
 }
 
 @keyframes ambientDriftB {
   0%, 100% {
-    transform: translate3d(4%, -3%, 0) scale(1.04);
-    opacity: 0.68;
+    transform: translate3d(1.5%, -1%, 0);
   }
   50% {
-    transform: translate3d(-14%, 11%, 0) scale(0.94);
-    opacity: 0.92;
+    transform: translate3d(-2.5%, 1.5%, 0);
   }
 }
 
 @keyframes ambientDriftC {
   0%, 100% {
-    transform: translate3d(-3%, 4%, 0) scale(1);
-    opacity: 0.65;
+    transform: translate3d(-1%, 1%, 0);
   }
   50% {
-    transform: translate3d(12%, -10%, 0) scale(1.08);
-    opacity: 0.9;
+    transform: translate3d(2%, -2%, 0);
   }
 }
 
 .animate-ambient-drift-a {
-  animation: ambientDriftA 15s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation: ambientDriftA 34s ease-in-out infinite;
 }
 
 .animate-ambient-drift-b {
-  animation: ambientDriftB 19s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation: ambientDriftB 42s ease-in-out infinite;
 }
 
 .animate-ambient-drift-c {
-  animation: ambientDriftC 22s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation: ambientDriftC 48s ease-in-out infinite;
+}
+
+.animate-ambient-drift-static {
+  animation: none;
+}
+
+/* Dashboard float uses CSS's individual translate property so it composes
+   with Framer Motion's entrance transform instead of competing for transform. */
+.duezy-dashboard-float {
+  animation: dashboardFloat 17s ease-in-out infinite;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.duezy-dashboard-float-a {
+  animation-delay: -5s;
+}
+
+.duezy-dashboard-float-b {
+  animation-delay: -11s;
+}
+
+.duezy-dashboard-float-c {
+  animation-delay: -2s;
+}
+
+@keyframes dashboardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+
+/* Hold CSS animations while Duezy is in a background tab. */
+html[data-duezy-visibility="hidden"] *,
+html[data-duezy-visibility="hidden"] *::before,
+html[data-duezy-visibility="hidden"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Mobile has less GPU memory and pays more for large filtered surfaces. Keep
+   the same blue glass and ambient motion while lowering their compositing cost. */
+@media (max-width: 639px) {
+  .duezy-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      0 8px 22px -10px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 0 rgba(147, 197, 253, 0.08);
+    transition: border-color 180ms ease;
+  }
+
+  .duezy-dashboard-float {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation-duration: 22s;
+  }
+
+  .duezy-dashboard-float {
+    animation-name: dashboardFloatMobile;
+  }
+
+  .animate-wave-a { animation-duration: 58s; }
+  .animate-wave-b { animation-duration: 72s; }
+  .animate-wave-c { animation-duration: 88s; }
+
+  @keyframes dashboardFloatMobile {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -1px; }
+  }
+
+  .duezy-dock {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.68),
+      0 0 22px -8px rgba(37, 99, 235, 0.2),
+      inset 0 1px 0 rgba(191, 219, 254, 0.12);
+  }
+
+  #duezy-ambient-bg > div[class*="blur-"] {
+    filter: blur(52px) !important;
+  }
+
+  .duezy-break-orb-glow {
+    filter: blur(22px) !important;
+  }
+
+  .duezy-entrance-backdrop {
+    backdrop-filter: blur(1px) !important;
+    -webkit-backdrop-filter: blur(1px) !important;
+  }
+
+  .duezy-modal-backdrop {
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+  }
+
+  .duezy-calendar-sheet-face {
+    box-shadow:
+      0 12px 28px -10px rgba(0, 0, 0, 0.76),
+      0 0 18px -8px rgba(56, 189, 248, 0.18),
+      inset 0 1px 0 rgba(186, 230, 253, 0.12) !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .dash-progress-ring {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-wave-a,
   .animate-wave-b,
   .animate-wave-c,
@@ -298,6 +504,7 @@
   .animate-ambient-drift-a,
   .animate-ambient-drift-b,
   .animate-ambient-drift-c,
+  .animate-ambient-drift-static,
   .animate-float-a,
   .animate-float-b,
   .animate-float-c,
@@ -306,4 +513,216 @@
   .animate-ring-breathe {
     animation: none !important;
   }
+
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .duezy-dashboard-float {
+    animation: none !important;
+  }
+}
+
+/* Light-mode surface & typography harmonization across Dashboard, Tasks, Subjects, Calendar, Focus, Notes, Analytics, Notifications & Modals */
+html:not(.dark) .duezy-app-main .text-white:not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-sky-"]):not([class*="bg-amber-"]):not([class*="bg-red-"]):not(.duezy-orb-text),
+html:not(.dark) [role="dialog"] .text-white:not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-sky-"]):not([class*="bg-amber-"]):not([class*="bg-red-"]) {
+  color: var(--duezy-heading);
+}
+
+html:not(.dark) .duezy-orb-text {
+  color: #FBF9F5 !important;
+}
+
+html:not(.dark) .duezy-app-main .text-slate-100,
+html:not(.dark) .duezy-app-main .text-slate-200,
+html:not(.dark) .duezy-app-main .text-slate-300,
+html:not(.dark) [role="dialog"] .text-slate-100,
+html:not(.dark) [role="dialog"] .text-slate-200,
+html:not(.dark) [role="dialog"] .text-slate-300 {
+  color: var(--duezy-text);
+}
+
+html:not(.dark) .duezy-app-main .text-slate-400,
+html:not(.dark) .duezy-app-main .text-slate-500,
+html:not(.dark) [role="dialog"] .text-slate-400,
+html:not(.dark) [role="dialog"] .text-slate-500 {
+  color: var(--duezy-muted);
+}
+
+html:not(.dark) .duezy-glass input,
+html:not(.dark) .duezy-glass select,
+html:not(.dark) .duezy-glass textarea,
+html:not(.dark) [role="dialog"] input,
+html:not(.dark) [role="dialog"] select,
+html:not(.dark) [role="dialog"] textarea {
+  background-color: var(--duezy-surface-soft);
+  border-color: var(--duezy-border);
+  color: var(--duezy-text);
+}
+
+html:not(.dark) .duezy-app-main [class*="bg-[#070D19"],
+html:not(.dark) .duezy-app-main [class*="bg-[#0A1120"],
+html:not(.dark) .duezy-app-main [class*="bg-[#0B1221"],
+html:not(.dark) .duezy-app-main [class*="bg-[#080E1B"] {
+  background-color: var(--duezy-surface-soft) !important;
+  border-color: var(--duezy-border) !important;
+  color: var(--duezy-text);
+}
+
+html:not(.dark) .duezy-app-main [class*="bg-white/["] {
+  background-color: var(--duezy-surface-soft);
+  border-color: var(--duezy-border);
+}
+
+html:not(.dark) .duezy-app-main [class*="border-blue-500/"] {
+  border-color: var(--duezy-border);
+}
+
+/* Dark-mode deep-black & midnight-navy harmonization (preserves Focus ring canvas & Break orb) */
+.dark .duezy-glass {
+  background: var(--duezy-surface);
+  border-color: var(--duezy-border);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark .duezy-glass:hover {
+    border-color: #344459;
+    box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.72);
+  }
+}
+
+.dark [role="dialog"].duezy-glass,
+.dark [role="dialog"] .duezy-glass {
+  background: var(--duezy-surface-elevated);
+  border-color: var(--duezy-border);
+}
+
+.dark .duezy-app-main .text-white,
+.dark [role="dialog"] .text-white {
+  color: #F2F4F7;
+}
+
+.dark .duezy-app-main .text-slate-200,
+.dark .duezy-app-main .text-slate-300,
+.dark [role="dialog"] .text-slate-200,
+.dark [role="dialog"] .text-slate-300 {
+  color: #9AA6B5;
+}
+
+.dark .duezy-app-main .text-slate-400,
+.dark .duezy-app-main .text-slate-500,
+.dark [role="dialog"] .text-slate-400,
+.dark [role="dialog"] .text-slate-500 {
+  color: #748194;
+}
+
+.dark .duezy-glass input,
+.dark .duezy-glass select,
+.dark .duezy-glass textarea,
+.dark [role="dialog"] input,
+.dark [role="dialog"] select,
+.dark [role="dialog"] textarea {
+  background-color: #0B1018;
+  border-color: #263242;
+  color: #F2F4F7;
+}
+
+.dark .duezy-glass input::placeholder,
+.dark .duezy-glass textarea::placeholder,
+.dark [role="dialog"] input::placeholder,
+.dark [role="dialog"] textarea::placeholder {
+  color: #748194;
+}
+
+.dark .duezy-app-main [class*="bg-[#070D19"],
+.dark .duezy-app-main [class*="bg-[#0A1120"],
+.dark .duezy-app-main [class*="bg-[#0B1221"],
+.dark .duezy-app-main [class*="bg-[#080E1B"] {
+  background-color: #182231 !important;
+  border-color: #263242 !important;
+  color: #F2F4F7;
+}
+
+.dark .duezy-app-main [class*="border-blue-500/"],
+.dark [role="dialog"] [class*="border-blue-500/"] {
+  border-color: #263242;
+}
+
+/* Duezy Button System (Light: Panda Editorial, Dark: Soft Silver & Midnight Navy) */
+:root {
+  --duezy-btn-primary: #B8A8D9;
+  --duezy-btn-primary-hover: #A894CF;
+  --duezy-btn-primary-text: #242424;
+  --duezy-btn-secondary: #FFFFFF;
+  --duezy-btn-secondary-hover: #E8E3F0;
+  --duezy-btn-secondary-text: #42413F;
+  --duezy-btn-secondary-border: #DEDAD2;
+  --duezy-btn-selected: #B8A8D9;
+  --duezy-btn-selected-text: #242424;
+  --duezy-btn-selected-border: #B8A8D9;
+  --duezy-btn-disabled: #EFEEE9;
+  --duezy-btn-disabled-text: #96918A;
+  --duezy-btn-disabled-border: #DEDAD2;
+}
+
+html.dark {
+  --duezy-btn-primary: #DCE3EB;
+  --duezy-btn-primary-hover: #C5D0DD;
+  --duezy-btn-primary-text: #101722;
+  --duezy-btn-secondary: #182231;
+  --duezy-btn-secondary-hover: #202C3B;
+  --duezy-btn-secondary-text: #F2F4F7;
+  --duezy-btn-secondary-border: #263242;
+  --duezy-btn-selected: #263548;
+  --duezy-btn-selected-text: #F2F4F7;
+  --duezy-btn-selected-border: #344459;
+  --duezy-btn-disabled: #252D38;
+  --duezy-btn-disabled-text: #748194;
+  --duezy-btn-disabled-border: #263242;
+}
+
+.duezy-btn-primary {
+  background-color: var(--duezy-btn-primary);
+  color: var(--duezy-btn-primary-text);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 10%);
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.duezy-btn-primary:hover:not(:disabled),
+.duezy-btn-primary:active:not(:disabled) {
+  background-color: var(--duezy-btn-primary-hover);
+}
+
+.duezy-btn-primary:disabled {
+  background-color: var(--duezy-btn-disabled);
+  color: var(--duezy-btn-disabled-text);
+  border: 1px solid var(--duezy-btn-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.duezy-btn-secondary {
+  background-color: var(--duezy-btn-secondary);
+  color: var(--duezy-btn-secondary-text);
+  border: 1px solid var(--duezy-btn-secondary-border);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms ease;
+}
+
+.duezy-btn-secondary:hover:not(:disabled) {
+  background-color: var(--duezy-btn-secondary-hover);
+}
+
+.duezy-btn-secondary:disabled {
+  background-color: var(--duezy-btn-disabled);
+  color: var(--duezy-btn-disabled-text);
+  border-color: var(--duezy-btn-disabled-border);
+  cursor: not-allowed;
+}
+
+.duezy-btn-selected {
+  background-color: var(--duezy-btn-selected);
+  color: var(--duezy-btn-selected-text);
+  border-color: var(--duezy-btn-selected-border);
 }

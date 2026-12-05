@@ -1,7 +1,6 @@
-
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import duezyLogo from '../../assets/duezy-logo.jpg'
+import { BrandLogo } from '../../components/brand/BrandLogo'
 
 interface AuthPageProps {
   title: string
@@ -19,12 +18,17 @@ export default function AuthPage({
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070B16] text-white flex items-center justify-center px-4 py-10">
-      {/* Ambient background */}
+    <main className="relative min-h-screen overflow-hidden bg-[var(--duezy-bg)] text-[var(--duezy-text)] flex items-center justify-center px-4 py-10 transition-colors duration-300">
+      {/* Subtle themed ambient washes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-32 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
-        <div className="absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
-        <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[110px]" />
+        <div
+          className="absolute -top-40 -left-32 h-96 w-96 rounded-full blur-[120px] opacity-55 dark:opacity-80"
+          style={{ backgroundColor: 'var(--duezy-accent-soft)' }}
+        />
+        <div
+          className="absolute -bottom-40 -right-32 h-96 w-96 rounded-full blur-[120px] opacity-45 dark:opacity-70"
+          style={{ backgroundColor: 'var(--duezy-accent-soft)' }}
+        />
       </div>
 
       <motion.div
@@ -33,37 +37,32 @@ export default function AuthPage({
         transition={{ duration: 0.55, ease: 'easeOut' }}
         className="relative z-10 w-full max-w-md"
       >
-        <div className="mb-8 flex flex-col items-center text-center">
-          <img
-            src={duezyLogo}
-            alt="Duezy"
-            draggable={false}
-            className="mb-3 h-16 w-auto object-contain mix-blend-screen"
-          />
+        <div className="mb-7 flex flex-col items-center text-center">
+          <BrandLogo variant="horizontal" size="lg" className="mb-3" />
 
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--duezy-accent-strong)]">
             Your personal study workspace
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.055] p-6 shadow-[0_20px_100px_rgba(0,0,0,0.4)] backdrop-blur-2xl sm:p-9">
+        <div className="rounded-3xl border border-[var(--duezy-border)] bg-[var(--duezy-surface)] p-6 shadow-[0_20px_60px_-24px_var(--duezy-shadow)] backdrop-blur-2xl sm:p-9">
           <div className="mb-7">
-            <h1 className="text-3xl font-semibold tracking-tight">
+            <h1 className="text-3xl font-semibold tracking-tight text-[var(--duezy-heading)]">
               {title}
             </h1>
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <p className="mt-2 text-sm leading-6 text-[var(--duezy-muted)]">
               {description}
             </p>
           </div>
 
           {children}
 
-          <div className="mt-7 border-t border-white/10 pt-6 text-center text-sm text-slate-400">
+          <div className="mt-7 border-t border-[var(--duezy-border)] pt-6 text-center text-sm text-[var(--duezy-muted)]">
             {footer}
           </div>
         </div>
 
-        <p className="mt-7 text-center text-xs text-slate-500">
+        <p className="mt-7 text-center text-xs text-[var(--duezy-muted)]">
           Plan better. Focus deeper. Get things done.
         </p>
       </motion.div>

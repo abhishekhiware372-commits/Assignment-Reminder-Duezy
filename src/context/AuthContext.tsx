@@ -2,10 +2,13 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
@@ -14,6 +17,9 @@ interface AuthContextType {
   user: User | null
   session: Session | null
   loading: boolean
+  error: string | null
+  retrySessionRestore: () => Promise<void>
+  passwordRecovery: boolean
   signUp: (
     name: string,
     email: string,
@@ -26,35 +32,86 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate()
   const [user, setUser] = useState<User | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [passwordRecovery, setPasswordRecovery] = useState(false)
+  const authRevision = useRef(0)
 
   useEffect(() => {
     if (!supabase) {
+      setError('Supabase is not configured. Check the application environment settings.')
       setLoading(false)
       return
     }
 
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        console.error('Session error:', error.message)
-      }
-
-      setSession(data.session)
-      setUser(data.session?.user ?? null)
-      setLoading(false)
-    })
+    let active = true
+    let authEventReceived = false
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      authRevision.current += 1
+      authEventReceived = true
+      setError(null)
       setSession(session)
       setUser(session?.user ?? null)
+      if (event === 'PASSWORD_RECOVERY') {
+        setPasswordRecovery(true)
+        navigate('/reset-password')
+      }
       setLoading(false)
     })
 
-    return () => subscription.unsubscribe()
+    // Use getSession as a fallback, but don't let its result overwrite a newer
+    // sign-in/sign-out event that arrives while the request is in flight.
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active || authEventReceived) return
+      if (error) {
+        console.error('Session error:', error)
+        setError(`Could not restore your session: ${error.message}`)
+        setLoading(false)
+        return
+      }
+      setSession(data.session)
+      setUser(data.session?.user ?? null)
+      setLoading(false)
+    }).catch((error: unknown) => {
+      if (!active || authEventReceived) return
+      console.error('Session restoration error:', error)
+      setError(error instanceof Error ? error.message : 'Could not restore your session. Check your connection and try again.')
+      setLoading(false)
+    })
+
+    return () => {
+      active = false
+      subscription.unsubscribe()
+    }
+  }, [navigate])
+
+  const retrySessionRestore = useCallback(async () => {
+    if (!supabase) {
+      setError('Supabase is not configured. Check the application environment settings.')
+      return
+    }
+    setLoading(true)
+    setError(null)
+    const revision = authRevision.current
+    try {
+      const { data, error: restoreError } = await supabase.auth.getSession()
+      if (restoreError) throw restoreError
+      if (revision !== authRevision.current) return
+      setSession(data.session)
+      setUser(data.session?.user ?? null)
+    } catch (restoreError) {
+      if (revision !== authRevision.current) return
+      console.error('Session retry failed:', restoreError)
+      setError(restoreError instanceof Error ? restoreError.message : 'Could not restore your session. Check your connection and try again.')
+    } finally {
+      if (revision === authRevision.current) setLoading(false)
+    }
   }, [])
 
   async function signUp(
@@ -68,6 +125,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/signin`,
         data: {
           display_name: name,
         },
@@ -102,6 +160,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         session,
         loading,
+        error,
+        retrySessionRestore,
+        passwordRecovery,
         signUp,
         signIn,
         signOut,

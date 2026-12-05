@@ -14,7 +14,7 @@ import {
 import { useDuezy } from '../../context/DuezyContext'
 import { PastelTone } from '../../types/duezy'
 import { BubbleNavigationItem } from '../bubble/BubbleNavigationItem'
-import { BubbleIcon } from '../bubble/BubbleIcon'
+import { BrandLogo } from '../brand/BrandLogo'
 import { Link } from 'react-router-dom'
 
 export interface NavEntry {
@@ -38,39 +38,42 @@ export const NAV_ITEMS: NavEntry[] = [
 ]
 
 export function Sidebar() {
-  const { preferences, updatePreferences, unreadNotificationCount, profile } = useDuezy()
+  const { preferences, updatePreferences, unreadNotificationCount, profile, pushToast } = useDuezy()
   const collapsed = preferences.sidebarCollapsed
+
+  const setCollapsed = async (value: boolean) => {
+    try {
+      await updatePreferences({ sidebarCollapsed: value })
+    } catch (error) {
+      console.error('[Duezy] Unable to save sidebar preference:', error)
+      pushToast({
+        title: 'Could not save sidebar setting',
+        description: error instanceof Error ? error.message : 'Please try again.',
+        tone: 'rose',
+      })
+    }
+  }
 
   return (
     <aside
-      className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-black/[0.07] dark:border-white/[0.08] bg-duezy-cream-soft/90 dark:bg-duezy-charcoal transition-all duration-300 ${
+      className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-[var(--duezy-border)] bg-[var(--duezy-surface-soft)] dark:bg-[#0B1018] dark:border-[#263242] transition-all duration-300 ${
         collapsed ? 'w-[86px]' : 'w-[264px]'
       }`}
     >
       {/* Brand + Collapse Toggle */}
       <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'} px-4 py-5`}>
-        <Link to="/" className="flex items-center gap-3 focus:outline-none">
-          <BubbleIcon
-            icon={<span className="font-editorial text-lg font-bold leading-none">D</span>}
-            tone={preferences.accentTone}
+        <Link to="/" className="flex items-center focus:outline-none">
+          <BrandLogo
+            variant={collapsed ? 'emblem' : 'horizontal'}
             size="md"
+            showSubtitle={!collapsed}
           />
-          {!collapsed && (
-            <div>
-              <div className="font-editorial text-xl font-semibold tracking-tight text-duezy-black dark:text-duezy-cream leading-none">
-                Duezy
-              </div>
-              <div className="text-[11px] text-duezy-espresso/65 dark:text-duezy-cream/55 mt-0.5">
-                Calm Academic Studio
-              </div>
-            </div>
-          )}
         </Link>
 
         {!collapsed && (
           <button
             type="button"
-            onClick={() => updatePreferences({ sidebarCollapsed: true })}
+            onClick={() => void setCollapsed(true)}
             aria-label="Collapse sidebar"
             className="p-1.5 rounded-xl text-duezy-espresso/65 hover:text-duezy-black hover:bg-black/5 dark:text-duezy-cream/60 dark:hover:text-duezy-cream dark:hover:bg-white/10 transition-colors"
           >
@@ -83,7 +86,7 @@ export function Sidebar() {
         <div className="flex justify-center pb-2">
           <button
             type="button"
-            onClick={() => updatePreferences({ sidebarCollapsed: false })}
+            onClick={() => void setCollapsed(false)}
             aria-label="Expand sidebar"
             className="p-1.5 rounded-xl text-duezy-espresso/65 hover:text-duezy-black hover:bg-black/5 dark:text-duezy-cream/60 dark:hover:text-duezy-cream dark:hover:bg-white/10 transition-colors"
           >

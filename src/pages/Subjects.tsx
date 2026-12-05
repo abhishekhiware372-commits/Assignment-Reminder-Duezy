@@ -38,6 +38,7 @@ function getSubjectIcon(name: string, code: string) {
 export default function SubjectsPage() {
   const {
     subjects,
+    subjectLoadError,
     assignments,
     deleteSubject,
     toggleAssignmentComplete,
@@ -104,7 +105,7 @@ export default function SubjectsPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium shadow-[0_0_24px_rgba(37,99,235,0.45)] transition-all active:scale-95 self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full duezy-btn-primary text-sm font-medium active:scale-95 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Add Subject
@@ -114,9 +115,13 @@ export default function SubjectsPage() {
       {/* 3-Column Subject Grid matching reference */}
       {subjects.length === 0 ? (
         <div className="duezy-glass rounded-2xl p-12 text-center">
-          <p className="text-sm text-slate-400">
-            No subjects yet. Add your first subject to organize assignments.
-          </p>
+          {subjectLoadError ? (
+            <p className="text-sm text-rose-200 break-words">Could not load subjects: {subjectLoadError}</p>
+          ) : (
+            <p className="text-sm text-slate-400">
+              No subjects yet. Add your first subject to organize assignments.
+            </p>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -266,7 +266,7 @@ export function AssignmentDetailDrawer({
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-xl bg-duezy-black text-duezy-cream dark:bg-duezy-cream dark:text-duezy-black text-sm font-medium inline-flex items-center gap-1"
+                    className="px-3.5 py-2 rounded-xl duezy-btn-primary text-sm font-medium inline-flex items-center gap-1"
                   >
                     <Plus className="w-4 h-4" />
                     Add

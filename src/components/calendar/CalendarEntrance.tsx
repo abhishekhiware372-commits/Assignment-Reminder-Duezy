@@ -41,7 +41,7 @@ function SheetFace({
 }) {
   return (
     <div
-      className="w-full h-full rounded-b-2xl rounded-t-sm p-4 sm:p-5 flex flex-col justify-between overflow-hidden"
+      className="duezy-calendar-sheet-face w-full h-full rounded-b-2xl rounded-t-sm p-4 sm:p-5 flex flex-col justify-between overflow-hidden"
       style={{
         background: isCurrent
           ? 'linear-gradient(165deg, rgba(16, 28, 54, 0.98) 0%, rgba(8, 14, 30, 0.99) 100%)'
@@ -104,11 +104,15 @@ export function CalendarEntrance({
   onRevealStart,
   onComplete,
 }: CalendarEntranceProps) {
+  const useMobileAnimation = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
   const [interactiveCleared, setInteractiveCleared] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
   const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const doneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const onRevealRef = useRef(onRevealStart)
   const onCompleteRef = useRef(onComplete)
+  const dismissedRef = useRef(false)
+  const completionCalledRef = useRef(false)
 
   useEffect(() => {
     onRevealRef.current = onRevealStart
@@ -150,26 +154,44 @@ export function CalendarEntrance({
     }
   }, [])
 
-  const handleSkip = () => {
+  const handleDismiss = () => {
+    if (dismissedRef.current) return
+    dismissedRef.current = true
     if (revealTimerRef.current !== null) clearTimeout(revealTimerRef.current)
     if (doneTimerRef.current !== null) clearTimeout(doneTimerRef.current)
     setInteractiveCleared(true)
     onRevealRef.current()
-    onCompleteRef.current()
+    setDismissed(true)
   }
 
   const content = (
     <motion.div
       initial={{ opacity: 0 }}
-      animate={{ opacity: [0, 1, 1, 0] }}
-      transition={{
-        duration: TOTAL_DURATION,
-        times: [0, 0.09, 0.78, 1],
-        ease: 'linear',
+      animate={dismissed ? { opacity: 0, scale: 0.96 } : { opacity: [0, 1, 1, 0] }}
+      transition={dismissed
+        ? { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+        : {
+            duration: TOTAL_DURATION,
+            times: [0, 0.09, 0.78, 1],
+            ease: 'linear',
+          }}
+      onAnimationComplete={() => {
+        if (dismissed && !completionCalledRef.current) {
+          completionCalledRef.current = true
+          onCompleteRef.current()
+        }
       }}
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden select-none ${
-        interactiveCleared ? 'pointer-events-none' : 'pointer-events-auto'
-      }`}
+      onPointerDown={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        handleDismiss()
+      }}
+      onClick={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        handleDismiss()
+      }}
+      className="duezy-entrance-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-hidden select-none pointer-events-auto"
       style={{
         background:
           'radial-gradient(circle at 50% 50%, rgba(8, 18, 44, 0.44) 0%, rgba(3, 6, 13, 0.28) 58%, rgba(3, 6, 13, 0.14) 100%)',
@@ -182,7 +204,7 @@ export function CalendarEntrance({
       {!interactiveCleared && (
         <button
           type="button"
-          onClick={handleSkip}
+          onClick={handleDismiss}
           className="absolute top-6 right-6 sm:right-10 px-3 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors z-40"
         >
           Skip
@@ -253,15 +275,7 @@ export function CalendarEntrance({
             rotateX: [0, 0, 2.5, -1, 0, 4, 0],
             rotateZ: [0, 0, 0, 0, 0, -1.2, 0],
             opacity: [1, 1, 1, 1, 1, 1, 0],
-            filter: [
-              'blur(0px)',
-              'blur(0px)',
-              'blur(0px)',
-              'blur(0px)',
-              'blur(0px)',
-              'blur(0px)',
-              'blur(6px)',
-            ],
+            ...(!useMobileAnimation ? { filter: ['blur(0px)', 'blur(0px)', 'blur(0px)', 'blur(0px)', 'blur(0px)', 'blur(0px)', 'blur(6px)'] } : {}),
           }}
           transition={{
             duration: TOTAL_DURATION,
