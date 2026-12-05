@@ -336,14 +336,17 @@
 
 .animate-ring-slow {
   animation: ringSpinSlow 24s linear infinite;
+  will-change: transform;
 }
 
 .animate-ring-reverse {
   animation: ringSpinReverse 18s linear infinite;
+  will-change: transform;
 }
 
 .animate-ring-breathe {
   animation: ringBreathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes ambientDriftA {

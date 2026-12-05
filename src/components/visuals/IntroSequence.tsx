@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { DuezyLogoFormation } from './DuezyLogoFormation'
 
@@ -103,6 +103,21 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
     window.addEventListener('resize', resize, { passive: true })
 
     const ctx = canvas.getContext('2d')!
+    const buildPoolGradient = () => {
+      const sy = H / 2
+      const pg = ctx.createLinearGradient(0, sy, 0, sy + 65)
+      pg.addColorStop(0, 'rgba(56, 189, 248, 0.065)')
+      pg.addColorStop(1, 'rgba(56, 189, 248, 0)')
+      return pg
+    }
+    let poolGrad = buildPoolGradient()
+    const handleResize = () => {
+      resize()
+      poolGrad = buildPoolGradient()
+    }
+    window.removeEventListener('resize', resize)
+    window.addEventListener('resize', handleResize, { passive: true })
+
     const start = performance.now()
     let lastDrawAt = 0
 
@@ -111,6 +126,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
     const T_FALL   = 320   // droplet starts falling
     const T_DUR    = 580   // fall animation duration → impact at 900ms
     const T_IMPACT = T_FALL + T_DUR  // 900ms
+    const SPLASH_ANGLES = [-52, -32, -14, 0, 14, 32, 52]
 
     const draw = (now: number) => {
       if (isMobile && now - lastDrawAt < 1000 / 30) {
@@ -148,11 +164,8 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
         ctx.lineWidth = 0.8
         ctx.stroke()
 
-        // Soft glow pool below surface
-        const pg = ctx.createLinearGradient(0, sy, 0, sy + 65)
-        pg.addColorStop(0, 'rgba(56, 189, 248, 0.065)')
-        pg.addColorStop(1, 'rgba(56, 189, 248, 0)')
-        ctx.fillStyle = pg
+        // Soft glow pool below surface (cached gradient)
+        ctx.fillStyle = poolGrad
         ctx.fillRect(0, sy, W, 65)
 
         ctx.restore()
@@ -256,8 +269,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
         // Upward micro-splash droplets
         const splashT = clamp(ia / 310, 0, 1)
         if (splashT < 1) {
-          const splashAngles = [-52, -32, -14, 0, 14, 32, 52]
-          splashAngles.forEach((deg) => {
+          SPLASH_ANGLES.forEach((deg) => {
             const rad = (deg * Math.PI) / 180 - Math.PI / 2
             const dist = easeOutCubic(splashT) * (15 + Math.abs(deg) * 0.22)
             const sx2 = cx + Math.cos(rad) * dist * 0.5
@@ -306,7 +318,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
     rafRef.current = requestAnimationFrame(draw)
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', handleResize)
     }
   }, []) // stable: onImpactRef updated via separate effect
 
@@ -322,7 +334,7 @@ function WaterCanvas({ onImpact }: WaterCanvasProps) {
 // FormingRing — SVG with direct DOM writes (zero React re-renders per frame)
 // ═══════════════════════════════════════════════════════════════════════════
 
-function FormingRing({ settling }: { settling: boolean }) {
+const FormingRing = memo(function FormingRing({ settling }: { settling: boolean }) {
   const uid = useId().replace(/:/g, '')
   const drawRefs  = useRef<(SVGPathElement | null)[]>([])
   const headRefs  = useRef<(SVGPathElement | null)[]>([])
@@ -349,6 +361,7 @@ function FormingRing({ settling }: { settling: boolean }) {
       p.style.strokeDasharray  = `28 ${lens[i]}`
       p.style.strokeDashoffset = `${lens[i]}`
       p.style.opacity = '0'
+      p.style.display = ''
     })
 
     const isMobile = window.innerWidth < 640
@@ -397,8 +410,13 @@ function FormingRing({ settling }: { settling: boolean }) {
       if (running) {
         rafRef.current = requestAnimationFrame(tick)
       } else {
-        // All done: hide head glows cleanly
-        headRefs.current.forEach((p) => { if (p) p.style.opacity = '0' })
+        // All done: hide head glows cleanly so filtered paths don't linger
+        headRefs.current.forEach((p) => {
+          if (p) {
+            p.style.opacity = '0'
+            p.style.display = 'none'
+          }
+        })
       }
     }
 
@@ -427,16 +445,16 @@ function FormingRing({ settling }: { settling: boolean }) {
           <stop offset="70%"  stopColor="#3B82F6" stopOpacity="0.6" />
           <stop offset="100%" stopColor="#1E40AF" stopOpacity="0.08" />
         </linearGradient>
-        {/* Soft bloom glow for primary strands */}
-        <filter id={`${uid}-glow`} x="-38%" y="-38%" width="176%" height="176%">
+        {/* Tightly bounded bloom glow (~10px spread on 320px viewBox) */}
+        <filter id={`${uid}-glow`} x="-14%" y="-14%" width="128%" height="128%">
           <feGaussianBlur stdDeviation="3.2" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
-        {/* Hot-white glow for travelling head */}
-        <filter id={`${uid}-hglow`} x="-80%" y="-80%" width="260%" height="260%">
+        {/* Tightly bounded hot-white glow (~18px spread on 320px viewBox) */}
+        <filter id={`${uid}-hglow`} x="-18%" y="-18%" width="136%" height="136%">
           <feGaussianBlur stdDeviation="6" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
@@ -449,7 +467,7 @@ function FormingRing({ settling }: { settling: boolean }) {
         <g
           key={s.id}
           className={settling ? s.animClass : ''}
-          style={{ transformOrigin: '160px 160px' }}
+          style={{ transformOrigin: '160px 160px', transform: 'translateZ(0)' }}
         >
           {/* Ghost path — solely for getTotalLength() measurement */}
           <path
@@ -495,7 +513,7 @@ function FormingRing({ settling }: { settling: boolean }) {
       ))}
     </svg>
   )
-}
+})
 
 // ═══════════════════════════════════════════════════════════════════════════
 // IntroSequence — phase orchestrator
