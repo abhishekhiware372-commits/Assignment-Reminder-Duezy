@@ -60,7 +60,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null)
       if (event === 'PASSWORD_RECOVERY') {
         setPasswordRecovery(true)
-        navigate('/reset-password')
+        if (window.location.pathname !== '/reset-password') {
+          navigate('/reset-password', { replace: true })
+        }
+      } else if (event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        setPasswordRecovery(false)
       }
       setLoading(false)
     })
