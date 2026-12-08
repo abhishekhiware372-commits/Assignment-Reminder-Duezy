@@ -133,7 +133,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      <div className="relative z-10">
+      <div className="relative z-30">
         <TopBar />
       </div>
 

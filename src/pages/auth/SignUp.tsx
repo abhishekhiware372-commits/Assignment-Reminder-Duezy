@@ -49,10 +49,15 @@ export default function SignUp() {
     setSubmitting(true)
 
     try {
-      await signUp(name.trim(), email.trim(), password)
+      const { session } = await signUp(name.trim(), email.trim(), password)
+
+      if (session) {
+        navigate('/', { replace: true })
+        return
+      }
 
       setSuccess(
-        'Your account has been created. Check your email for a confirmation link if email verification is enabled.',
+        'Your student account has been created. Please check your email to confirm your address, then sign in.',
       )
 
       setTimeout(() => {

@@ -24,7 +24,7 @@ interface AuthContextType {
     name: string,
     email: string,
     password: string
-  ) => Promise<void>
+  ) => Promise<{ user: User | null; session: Session | null }>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
 }
@@ -121,18 +121,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   ) {
     if (!supabase) throw new Error('Supabase is not configured.')
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/signin`,
+        emailRedirectTo: `${window.location.origin}/`,
         data: {
           display_name: name,
+          role: 'student',
+          status: 'active',
         },
       },
     })
 
     if (error) throw error
+    return { user: data.user ?? null, session: data.session ?? null }
   }
 
   async function signIn(email: string, password: string) {
