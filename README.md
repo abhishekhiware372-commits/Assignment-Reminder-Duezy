@@ -37,7 +37,7 @@
 
 1. [Problem Statement & Vision](#1-problem-statement--vision)
 2. [Major Features](#2-major-features)
-3. [Screenshot Gallery](#3-screenshot-gallery)
+3. [Product Screenshots](#3-Product-Screenshots)
 4. [Technology Stack](#4-technology-stack)
 5. [Architecture & Data Flow](#5-architecture--data-flow)
 6. [Design System](#6-design-system)
