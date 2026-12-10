@@ -141,26 +141,51 @@ The application supports personalised preferences, including:
 
 ---
 
-## 3. Screenshot Gallery
+## 3. Product Screenshots
 
-This section showcases the Duezy application interface.
+This section showcases the Duezy application interface and its key modules.
 
-Add actual application screenshots to a folder such as `docs/screenshots/`.
+### Dashboard
 
-Suggested screenshots:
+The central overview of academic activity, including tasks, upcoming deadlines and study progress.
 
-| Module | Screenshot |
-|---|---|
-| Dashboard | Dashboard overview |
-| Assignments | Assignment management interface |
-| Subjects | Subject organisation |
-| Calendar | Academic calendar |
-| Focus Studio | Focus session interface |
-| Notes | Study notes workspace |
-| Analytics | Productivity overview |
-| Settings | Theme and preference controls |
+![Duezy Dashboard](docs/Dashboard.png)
 
-*Screenshots will be added as the documentation gallery is prepared.*
+### Assignments
+
+Manage assignments, track completion and stay organised with upcoming deadlines.
+
+![Duezy Assignments](docs/Assignment.png)
+
+### Subjects
+
+Organise academic work by subject and keep track of subject-related activities.
+
+![Duezy Subjects](docs/Subject.png)
+
+### Calendar
+
+View and manage your academic schedule, assignments and important dates.
+
+![Duezy Calendar](docs/Calendar.png)
+
+### Focus Studio
+
+A dedicated workspace for focused study sessions, timers and breaks.
+
+![Duezy Focus Studio](docs/Focus%20Studio.png)
+
+### Study Notes
+
+Create, organise and manage study notes in one workspace.
+
+![Duezy Study Notes](docs/Studynotes.png)
+
+### Settings
+
+Personalise your workspace, appearance, themes and preferences.
+
+![Duezy Settings](docs/Settings.png)
 
 ---
 
