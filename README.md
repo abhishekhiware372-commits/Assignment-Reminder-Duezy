@@ -37,7 +37,7 @@
 
 1. [Problem Statement & Vision](#1-problem-statement--vision)
 2. [Major Features](#2-major-features)
-3. [Product Screenshots](#3-Product-Screenshots)
+3. [Product Screenshots](#3-product-screenshots)
 4. [Technology Stack](#4-technology-stack)
 5. [Architecture & Data Flow](#5-architecture--data-flow)
 6. [Design System](#6-design-system)
@@ -86,6 +86,7 @@ Duezy is organised into dedicated modules that work together to provide a unifie
 | Calendar | Access academic schedules and deadline-related activities. |
 | Examination Management | Create, update and manage examination records and dates. |
 | Focus Studio | Record focused study sessions and maintain focus activity history. |
+| Study Breaks | Dedicated break timer, configurable break duration and break session tracking. |
 | Study Notes | Create, edit, pin and delete personal study notes. |
 | Analytics | Review academic activity and productivity information. |
 | Notifications | View notifications and mark individual or all notifications as read. |
@@ -128,6 +129,17 @@ Focus-related functionality includes:
 - Subject-associated focus activity.
 - Focus completion notifications.
 - Activity history for productivity insights.
+
+### Study Breaks
+
+Duezy includes dedicated break sessions to help students balance focused study periods with regular rest intervals.
+
+Study break functionality includes:
+
+- Dedicated break timer.
+- Configurable break duration.
+- Smooth transition between focus sessions and break sessions.
+- Break duration tracking.
 
 ### Personalisation
 
@@ -174,6 +186,12 @@ View and manage your academic schedule, assignments and important dates.
 A dedicated workspace for focused study sessions, timers and breaks.
 
 ![Duezy Focus Studio](docs/Focus%20Studio.png)
+
+### Study Breaks
+
+Take structured breaks between focused study sessions using the dedicated break timer.
+
+![Duezy Study Breaks](docs/Studybreak.png)
 
 ### Study Notes
 
